@@ -28,7 +28,7 @@ import {
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import TuneIcon from '@mui/icons-material/Tune';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
-import { Collapsible, EmptyState, Highlight, HoverCard, Section, StatusPill } from '../../components/ui';
+import { EmptyState, Highlight, HoverCard, Section, StatusPill } from '../../components/ui';
 import { shopCategories } from '../../data/ecommerce';
 import { useStore } from '../../store';
 import { useToast } from '../../hooks';
@@ -111,52 +111,79 @@ export function ShopPage() {
         }
       />
 
-      <Grid2 container spacing={{ xs: 1.5, md: 2.5 }} alignItems="flex-start">
-        <Grid2 size={{ xs: 12, md: 3 }}>
-          <Section
-            title="Filters"
-            subtitle="Refine by price, category and rating"
-            card
-            sx={{ position: { md: 'sticky' }, top: { md: 88 } }}
-          >
-            <Stack direction="row" spacing={1} alignItems="center">
+      <Section title="Filters" subtitle="Refine by category, price, stock and rating" card sx={{ borderRadius: 1 }}>
+        <Grid2 container spacing={{ xs: 1.25, md: 2 }}>
+          <Grid2 size={{ xs: 12, md: 4 }}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
               <TuneIcon fontSize="small" />
               <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                Filter Products
+                Categories
               </Typography>
             </Stack>
-            <Divider />
-          <Collapsible title="Price range" defaultOpen>
-            <Slider value={priceRange} min={0} max={500} onChange={(_, v) => setPriceRange(v)} valueLabelDisplay="auto" size="small" />
-            <Typography variant="caption" color="text.secondary">
-              ${priceRange[0]} - ${priceRange[1]}
-            </Typography>
-          </Collapsible>
-          <Collapsible title="Categories" defaultOpen>
-            <Stack spacing={0.75}>
-              <Button size="small" variant={category === 'All' ? 'contained' : 'text'} onClick={() => { setCategory('All'); setPage(1); }}>All</Button>
+            <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
+              <Button size="small" sx={{ borderRadius: 1 }} variant={category === 'All' ? 'contained' : 'outlined'} onClick={() => { setCategory('All'); setPage(1); }}>
+                All
+              </Button>
               {shopCategories.map((item) => (
-                <Button key={item} size="small" variant={category === item ? 'contained' : 'text'} onClick={() => { setCategory(item); setPage(1); }}>
+                <Button
+                  key={item}
+                  size="small"
+                  sx={{ borderRadius: 1 }}
+                  variant={category === item ? 'contained' : 'outlined'}
+                  onClick={() => { setCategory(item); setPage(1); }}
+                >
                   {item}
                 </Button>
               ))}
             </Stack>
-          </Collapsible>
-          <Collapsible title="Minimum rating" defaultOpen>
-            <Rating value={minRating} onChange={(_, v) => setMinRating(v || 0)} precision={0.5} />
-          </Collapsible>
-          <FormControlLabel control={<Switch checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />} label="In stock only" />
-          <Divider />
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            <Chip size="small" label={`${sorted.length} items`} />
-            {category !== 'All' ? <Chip size="small" label={category} color="primary" /> : null}
-            {inStockOnly ? <Chip size="small" label="In Stock" color="success" /> : null}
-          </Stack>
-          </Section>
-        </Grid2>
+          </Grid2>
 
-        <Grid2 size={{ xs: 12, md: 9 }}>
-          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+          <Grid2 size={{ xs: 12, md: 3 }}>
+            <Typography variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+              Price range
+            </Typography>
+            <Slider value={priceRange} min={0} max={500} onChange={(_, v) => setPriceRange(v)} valueLabelDisplay="auto" size="small" />
+            <Typography variant="caption" color="text.secondary">
+              ${priceRange[0]} - ${priceRange[1]}
+            </Typography>
+          </Grid2>
+
+          <Grid2 size={{ xs: 12, sm: 6, md: 2.5 }}>
+            <Typography variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+              Minimum rating
+            </Typography>
+            <Rating value={minRating} onChange={(_, v) => setMinRating(v || 0)} precision={0.5} />
+          </Grid2>
+
+          <Grid2 size={{ xs: 12, sm: 6, md: 2.5 }}>
+            <Typography variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+              Availability
+            </Typography>
+            <FormControlLabel control={<Switch checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />} label="In stock only" />
+            <Select
+              fullWidth
+              size="small"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              sx={{ mt: 1, borderRadius: 1 }}
+            >
+              <MenuItem value="recommended">Recommended</MenuItem>
+              <MenuItem value="new">What's New</MenuItem>
+              <MenuItem value="rating">Customer Rating</MenuItem>
+              <MenuItem value="price-low">Price: Low to High</MenuItem>
+              <MenuItem value="price-high">Price: High to Low</MenuItem>
+            </Select>
+          </Grid2>
+        </Grid2>
+        <Divider />
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Chip size="small" sx={{ borderRadius: 1 }} label={`${sorted.length} items`} />
+          {category !== 'All' ? <Chip size="small" sx={{ borderRadius: 1 }} label={category} color="primary" /> : null}
+          {inStockOnly ? <Chip size="small" sx={{ borderRadius: 1 }} label="In Stock" color="success" /> : null}
+        </Stack>
+      </Section>
+
+      <Card variant="outlined" sx={{ borderRadius: 1 }}>
             <CardContent sx={{ p: { xs: 1.5, sm: 2 } }}>
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
@@ -175,7 +202,7 @@ export function ShopPage() {
                   size="small"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  sx={{ minWidth: 190 }}
+                  sx={{ minWidth: 190, borderRadius: 1 }}
                 >
                   <MenuItem value="recommended">Recommended</MenuItem>
                   <MenuItem value="new">What's New</MenuItem>
@@ -194,7 +221,7 @@ export function ShopPage() {
                   <Card
                     sx={{
                       height: '100%',
-                      borderRadius: 2.5,
+                      borderRadius: 1,
                       boxShadow: 'none',
                       border: '1px solid',
                       borderColor: 'divider',
@@ -204,7 +231,12 @@ export function ShopPage() {
                   >
                     <CardActionArea component={RouterLink} to={`/product/${item.id}`} sx={{ alignItems: 'stretch', height: '100%' }}>
                       <Box sx={{ position: 'relative' }}>
-                        <CardMedia component="img" image={item.images[0]} alt={item.name} sx={{ aspectRatio: '3/4', objectFit: 'cover' }} />
+                        <CardMedia
+                          component="img"
+                          image={item.images[0]}
+                          alt={item.name}
+                          sx={{ aspectRatio: { xs: '4/5', sm: '1/1.15', lg: '1/1.22' }, objectFit: 'cover' }}
+                        />
                         <IconButton
                           size="small"
                           sx={{
@@ -218,20 +250,20 @@ export function ShopPage() {
                           <FavoriteBorderIcon sx={{ fontSize: 17 }} />
                         </IconButton>
                         <Stack direction="row" spacing={0.5} sx={{ position: 'absolute', left: 8, top: 8 }}>
-                          {item.onSale ? <Chip label="SALE" size="small" color="warning" /> : null}
-                          {item.isNew ? <Chip label="NEW" size="small" color="info" /> : null}
+                          {item.onSale ? <Chip label="SALE" size="small" color="warning" sx={{ borderRadius: 1 }} /> : null}
+                          {item.isNew ? <Chip label="NEW" size="small" color="info" sx={{ borderRadius: 1 }} /> : null}
                         </Stack>
                       </Box>
-                      <CardContent sx={{ p: 1.25 }}>
-                        <Stack spacing={0.55}>
-                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, letterSpacing: '0.02em' }}>
+                      <CardContent sx={{ p: { xs: 1, sm: 1.1 } }}>
+                        <Stack spacing={0.4}>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.2 }}>
                             <Highlight text={item.brand.toUpperCase()} query={query} />
                           </Typography>
-                          <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.3 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.25, fontSize: { xs: '0.78rem', sm: '0.84rem' } }}>
                             <Highlight text={item.name} query={query} />
                           </Typography>
                           <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
-                            <Typography variant="body2" sx={{ fontWeight: 700 }}>${item.price}</Typography>
+                            <Typography variant="body2" sx={{ fontWeight: 700, fontSize: { xs: '0.82rem', sm: '0.9rem' } }}>${item.price}</Typography>
                             {item.oldPrice ? (
                               <>
                                 <Typography variant="caption" color="text.secondary" sx={{ textDecoration: 'line-through' }}>
@@ -243,8 +275,8 @@ export function ShopPage() {
                               </>
                             ) : null}
                           </Stack>
-                          <Stack direction="row" spacing={0.5} alignItems="center">
-                            <Rating value={item.rating} precision={0.1} readOnly size="small" />
+                          <Stack direction="row" spacing={0.35} alignItems="center">
+                            <Rating value={item.rating} precision={0.1} readOnly size="small" sx={{ fontSize: { xs: '0.86rem', sm: '0.95rem' } }} />
                             <Typography variant="caption" color="text.secondary">({item.reviewCount})</Typography>
                           </Stack>
                           <StatusPill
@@ -256,8 +288,8 @@ export function ShopPage() {
                         </Stack>
                       </CardContent>
                     </CardActionArea>
-                    <CardContent sx={{ px: 1.25, pt: 0, pb: '10px !important' }}>
-                      <Stack spacing={0.85}>
+                    <CardContent sx={{ px: { xs: 1, sm: 1.1 }, pt: 0, pb: '8px !important' }}>
+                      <Stack spacing={0.6}>
                         <HoverCard
                           trigger={(
                             <Stack direction="row" spacing={0.8} alignItems="center" sx={{ width: 'fit-content', cursor: 'pointer' }}>
@@ -269,7 +301,7 @@ export function ShopPage() {
                           description="Verified seller with quick dispatch and reliable support."
                           actionLabel="View store"
                         />
-                        <Button size="small" onClick={() => handleAdd(item)} disabled={item.stockCount <= 0 || loadingId === item.id} fullWidth>
+                        <Button size="small" sx={{ borderRadius: 1, py: 0.45, minHeight: 28 }} onClick={() => handleAdd(item)} disabled={item.stockCount <= 0 || loadingId === item.id} fullWidth>
                           {loadingId === item.id ? <CircularProgress size={14} color="inherit" /> : 'Add to Bag'}
                         </Button>
                       </Stack>
@@ -284,9 +316,7 @@ export function ShopPage() {
             <Pagination page={page} count={Math.max(1, Math.ceil(sorted.length / pageSize))} onChange={(_, p) => setPage(p)} />
           </Stack>
             </CardContent>
-          </Card>
-        </Grid2>
-      </Grid2>
+      </Card>
     </Stack>
   );
 }

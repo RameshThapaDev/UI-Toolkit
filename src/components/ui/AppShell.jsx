@@ -4,6 +4,7 @@ import {
   Avatar,
   Badge,
   Box,
+  Button,
   Collapse,
   Container,
   Divider,
@@ -29,7 +30,7 @@ import PaymentOutlinedIcon from '@mui/icons-material/PaymentOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import WidgetsIcon from '@mui/icons-material/Widgets';
+import ViewQuiltOutlinedIcon from '@mui/icons-material/ViewQuiltOutlined';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import MenuIcon from '@mui/icons-material/Menu';
 import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
@@ -41,6 +42,11 @@ import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import LoginIcon from '@mui/icons-material/Login';
 import AppRegistrationIcon from '@mui/icons-material/AppRegistration';
+import DesignServicesOutlinedIcon from '@mui/icons-material/DesignServicesOutlined';
+import ViewTimelineOutlinedIcon from '@mui/icons-material/ViewTimelineOutlined';
+import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
+import SportsEsportsOutlinedIcon from '@mui/icons-material/SportsEsportsOutlined';
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useColorMode, useToast } from '../../hooks';
 import { useAuth } from '../../auth';
@@ -64,13 +70,14 @@ export function AppShell() {
   const { user, isAuthenticated, logout } = useAuth();
   const { cartCount } = useStore();
   const toast = useToast();
+  const isOverviewRoute = location.pathname === '/';
   const activeBg = alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.22 : 0.1);
   const activeHoverBg = alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.3 : 0.15);
 
   const navGroups = useMemo(() => {
     const storefront = [
       { label: 'Ecommerce Home', icon: <StorefrontOutlinedIcon fontSize="small" />, to: '/ecommerce' },
-      { label: 'Shop', icon: <StorefrontOutlinedIcon fontSize="small" />, to: '/shop' },
+      { label: 'Shop', icon: <ShoppingBagOutlinedIcon fontSize="small" />, to: '/shop' },
       { label: 'Cart', icon: <ShoppingCartOutlinedIcon fontSize="small" />, to: '/cart' },
       { label: 'Checkout', icon: <PaymentOutlinedIcon fontSize="small" />, to: '/checkout' },
     ];
@@ -88,12 +95,12 @@ export function AppShell() {
 
     const toolkitPrimary = [
       { label: 'Overview', icon: <HomeOutlinedIcon fontSize="small" />, to: '/' },
-      { label: 'Components', icon: <WidgetsIcon fontSize="small" />, to: '/components' },
-      { label: 'Forms', icon: <WidgetsIcon fontSize="small" />, to: '/forms' },
-      { label: 'Data + Lists', icon: <WidgetsIcon fontSize="small" />, to: '/data' },
-      { label: 'Primitives', icon: <WidgetsIcon fontSize="small" />, to: '/primitives' },
+      { label: 'Components', icon: <ViewQuiltOutlinedIcon fontSize="small" />, to: '/components' },
+      { label: 'Forms', icon: <DesignServicesOutlinedIcon fontSize="small" />, to: '/forms' },
+      { label: 'Data + Lists', icon: <ViewTimelineOutlinedIcon fontSize="small" />, to: '/data' },
+      { label: 'Primitives', icon: <LayersOutlinedIcon fontSize="small" />, to: '/primitives' },
       { label: 'Advanced', icon: <AutoFixHighIcon fontSize="small" />, to: '/advanced' },
-      { label: 'Playground', icon: <AutoFixHighIcon fontSize="small" />, to: '/playground' },
+      { label: 'Playground', icon: <SportsEsportsOutlinedIcon fontSize="small" />, to: '/playground' },
     ];
 
     const componentSections = [
@@ -122,7 +129,7 @@ export function AppShell() {
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
       <Toolbar sx={{ px: 2.5 }}>
         <Typography variant="h6" sx={{ fontWeight: 800, letterSpacing: '-0.02em' }}>
-          MUI Commerce
+          UI ToolKit
         </Typography>
       </Toolbar>
       <Divider />
@@ -246,39 +253,57 @@ export function AppShell() {
         sx={{
           borderBottom: '1px solid',
           borderColor: 'divider',
-          width: { md: `calc(100% - ${drawerWidth}px)` },
-          ml: { md: `${drawerWidth}px` },
+          width: { md: isOverviewRoute ? '100%' : `calc(100% - ${drawerWidth}px)` },
+          ml: { md: isOverviewRoute ? 0 : `${drawerWidth}px` },
           backdropFilter: 'blur(8px)',
-          bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.8)'),
+          bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(26, 24, 21, 0.74)' : 'rgba(255, 255, 255, 0.84)'),
         }}
       >
         <Toolbar sx={{ gap: 1.5 }}>
-          {isMobile ? <IconButton edge="start" onClick={() => setMobileOpen((v) => !v)}><MenuIcon /></IconButton> : null}
+          {isMobile && !isOverviewRoute ? <IconButton edge="start" onClick={() => setMobileOpen((v) => !v)}><MenuIcon /></IconButton> : null}
 
-          <TextField
-            size="small"
-            placeholder="Search pages"
-            sx={{ width: { xs: '100%', sm: 280, lg: 360 }, display: { xs: 'none', sm: 'block' } }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            }}
-          />
+          {isOverviewRoute ? (
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ flex: 1 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, letterSpacing: '-0.01em' }}>
+                UI ToolKit
+              </Typography>
+              <Stack direction="row" spacing={0.75} sx={{ ml: 1, display: { xs: 'none', md: 'flex' } }}>
+                <Button size="small" variant="text" onClick={() => navigate('/components')}>Components</Button>
+                <Button size="small" variant="text" onClick={() => navigate('/forms')}>Forms</Button>
+                <Button size="small" variant="text" onClick={() => navigate('/data')}>Data</Button>
+                <Button size="small" variant="text" onClick={() => navigate('/advanced')}>Advanced</Button>
+              </Stack>
+            </Stack>
+          ) : (
+            <TextField
+              size="small"
+              placeholder="Search pages"
+              sx={{ width: { xs: '100%', sm: 280, lg: 360 }, display: { xs: 'none', sm: 'block' } }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon fontSize="small" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          )}
 
           <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: 0.25 }}>
-            <IconButton onClick={() => navigate('/cart')} aria-label="Cart">
-              <Badge color="primary" badgeContent={cartCount}>
-                <ShoppingCartOutlinedIcon />
-              </Badge>
-            </IconButton>
-            <IconButton>
-              <Badge color="error" badgeContent={2}>
-                <NotificationsOutlinedIcon />
-              </Badge>
-            </IconButton>
+            {!isOverviewRoute ? (
+              <>
+                <IconButton onClick={() => navigate('/cart')} aria-label="Cart">
+                  <Badge color="primary" badgeContent={cartCount}>
+                    <ShoppingCartOutlinedIcon />
+                  </Badge>
+                </IconButton>
+                <IconButton>
+                  <Badge color="error" badgeContent={2}>
+                    <NotificationsOutlinedIcon />
+                  </Badge>
+                </IconButton>
+              </>
+            ) : null}
             <IconButton onClick={toggleColorMode} aria-label="Toggle color mode">
               {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
             </IconButton>
@@ -289,29 +314,31 @@ export function AppShell() {
         </Toolbar>
       </AppBar>
 
-      <Box component="nav" sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}>
-        <Drawer
-          variant={isMobile ? 'temporary' : 'permanent'}
-          open={isMobile ? mobileOpen : true}
-          onClose={() => setMobileOpen(false)}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            '& .MuiDrawer-paper': {
-              width: drawerWidth,
-              boxSizing: 'border-box',
-              borderRight: '1px solid',
-              borderColor: 'divider',
-              bgcolor: theme.palette.background.default,
-            },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </Box>
+      {!isOverviewRoute ? (
+        <Box component="nav" sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}>
+          <Drawer
+            variant={isMobile ? 'temporary' : 'permanent'}
+            open={isMobile ? mobileOpen : true}
+            onClose={() => setMobileOpen(false)}
+            ModalProps={{ keepMounted: true }}
+            sx={{
+              '& .MuiDrawer-paper': {
+                width: drawerWidth,
+                boxSizing: 'border-box',
+                borderRight: '1px solid',
+                borderColor: 'divider',
+                bgcolor: theme.palette.background.default,
+              },
+            }}
+          >
+            {drawer}
+          </Drawer>
+        </Box>
+      ) : null}
 
-      <Box component="main" sx={{ flexGrow: 1, width: { md: `calc(100% - ${drawerWidth}px)` } }}>
+      <Box component="main" sx={{ flexGrow: 1, width: { md: isOverviewRoute ? '100%' : `calc(100% - ${drawerWidth}px)` } }}>
         <Toolbar />
-        <Container maxWidth="xl" sx={{ py: { xs: 2, md: 3 }, px: { xs: 1.5, sm: 2, md: 3 } }}>
+        <Container maxWidth={isOverviewRoute ? 'lg' : 'xl'} sx={{ py: { xs: 2.5, md: 4 }, px: { xs: 1.5, sm: 2, md: 3 } }}>
           <Outlet />
         </Container>
       </Box>

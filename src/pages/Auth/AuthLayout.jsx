@@ -19,7 +19,7 @@ export function AuthLayout() {
           justifyContent: 'center',
           p: 4,
           background:
-            'radial-gradient(circle at 20% 20%, rgba(29,78,216,0.2), transparent 40%), radial-gradient(circle at 80% 0%, rgba(15,118,110,0.2), transparent 35%)',
+            'radial-gradient(circle at 20% 20%, rgba(22,163,74,0.24), transparent 42%), radial-gradient(circle at 80% 0%, rgba(249,115,22,0.18), transparent 36%)',
         }}
       >
         <Stack spacing={2} sx={{ maxWidth: 420 }}>

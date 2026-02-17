@@ -2,21 +2,23 @@ import { createTheme } from '@mui/material/styles';
 
 export function getAppTheme(mode = 'light') {
   const isDark = mode === 'dark';
-  const darkPrimary = '#14b8a6';
-  const darkSecondary = '#f59e0b';
+  const lightPrimary = '#16a34a';
+  const lightSecondary = '#ef6c00';
+  const darkPrimary = '#22c55e';
+  const darkSecondary = '#eab308';
 
   return createTheme({
     palette: {
       mode,
-      primary: { main: isDark ? darkPrimary : '#1d4ed8' },
-      secondary: { main: isDark ? darkSecondary : '#0f766e' },
+      primary: { main: isDark ? darkPrimary : lightPrimary },
+      secondary: { main: isDark ? darkSecondary : lightSecondary },
       background: {
-        default: isDark ? '#0b1220' : '#f8fafc',
-        paper: isDark ? '#111827' : '#ffffff',
+        default: isDark ? '#12110f' : '#fbfaf7',
+        paper: isDark ? '#1a1815' : '#ffffff',
       },
       text: {
-        primary: isDark ? '#e2e8f0' : '#0f172a',
-        secondary: isDark ? '#94a3b8' : '#475569',
+        primary: isDark ? '#f1ede7' : '#1f1a14',
+        secondary: isDark ? '#b4aaa0' : '#64574a',
       },
     },
     shape: {
@@ -37,8 +39,8 @@ export function getAppTheme(mode = 'light') {
         styleOverrides: {
           body: {
             backgroundImage: isDark
-              ? 'radial-gradient(circle at top right, rgba(20,184,166,0.2), transparent 42%), radial-gradient(circle at 0% 0%, rgba(245,158,11,0.14), transparent 30%)'
-              : 'radial-gradient(circle at top right, rgba(29,78,216,0.08), transparent 40%), radial-gradient(circle at 0% 0%, rgba(15,118,110,0.05), transparent 28%)',
+              ? 'radial-gradient(circle at top right, rgba(34,197,94,0.2), transparent 42%), radial-gradient(circle at 0% 0%, rgba(234,179,8,0.14), transparent 32%)'
+              : 'radial-gradient(circle at top right, rgba(22,163,74,0.16), transparent 44%), radial-gradient(circle at 0% 0%, rgba(239,108,0,0.11), transparent 34%)',
           },
         },
       },
@@ -53,9 +55,9 @@ export function getAppTheme(mode = 'light') {
       MuiCard: {
         styleOverrides: {
           root: {
-            border: isDark ? '1px solid #1f2937' : '1px solid #e2e8f0',
-            boxShadow: isDark ? '0 10px 24px rgba(2,6,23,0.42)' : '0 10px 24px rgba(15,23,42,0.06)',
-            backgroundColor: isDark ? '#111827' : '#ffffff',
+            border: isDark ? '1px solid #2c2620' : '1px solid #e8dfd2',
+            boxShadow: isDark ? '0 12px 28px rgba(0,0,0,0.35)' : '0 12px 24px rgba(41,30,20,0.07)',
+            backgroundColor: isDark ? '#1a1815' : '#ffffff',
           },
         },
       },
@@ -74,7 +76,7 @@ export function getAppTheme(mode = 'light') {
             paddingInline: 14,
           },
           outlined: {
-            borderColor: isDark ? '#334155' : '#cbd5e1',
+            borderColor: isDark ? '#4a3e30' : '#d9cbb8',
           },
         },
       },
@@ -92,7 +94,7 @@ export function getAppTheme(mode = 'light') {
         styleOverrides: {
           root: {
             borderRadius: 12,
-            backgroundColor: isDark ? '#0f172a' : '#ffffff',
+            backgroundColor: isDark ? '#161310' : '#ffffff',
           },
         },
       },
@@ -125,8 +127,8 @@ export function getAppTheme(mode = 'light') {
             backgroundColor: 'rgba(22,163,74,0.06)',
           },
           outlinedInfo: {
-            borderColor: isDark ? 'rgba(20,184,166,0.36)' : 'rgba(37,99,235,0.28)',
-            backgroundColor: isDark ? 'rgba(20,184,166,0.12)' : 'rgba(37,99,235,0.06)',
+            borderColor: isDark ? 'rgba(34,197,94,0.36)' : 'rgba(22,163,74,0.3)',
+            backgroundColor: isDark ? 'rgba(34,197,94,0.12)' : 'rgba(22,163,74,0.08)',
           },
           outlinedWarning: {
             borderColor: 'rgba(245,158,11,0.32)',
@@ -142,7 +144,7 @@ export function getAppTheme(mode = 'light') {
         styleOverrides: {
           root: {
             backdropFilter: 'blur(8px)',
-            backgroundColor: isDark ? 'rgba(15,23,42,0.82)' : 'rgba(255,255,255,0.82)',
+            backgroundColor: isDark ? 'rgba(26,24,21,0.84)' : 'rgba(255,255,255,0.9)',
           },
         },
       },

@@ -3,8 +3,8 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 export function GradientBlock({
   title = 'Gradient Component',
   subtitle = 'Reusable gradient surface for hero banners and highlights.',
-  from = '#1d4ed8',
-  to = '#0f766e',
+  from = '#16a34a',
+  to = '#f97316',
   accent = 'rgba(255,255,255,0.22)',
   actionLabel,
   onAction,
@@ -21,10 +21,10 @@ export function GradientBlock({
         color: 'common.white',
         background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)`,
         transition: 'transform 220ms ease, box-shadow 220ms ease',
-        boxShadow: '0 10px 24px rgba(15,23,42,0.18)',
+        boxShadow: '0 10px 24px rgba(41,30,20,0.22)',
         '&:hover': {
           transform: 'translateY(-2px)',
-          boxShadow: '0 14px 28px rgba(15,23,42,0.24)',
+          boxShadow: '0 14px 28px rgba(41,30,20,0.3)',
         },
       }}
     >
