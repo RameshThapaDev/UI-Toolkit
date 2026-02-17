@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from "react";
 import {
   Box,
   Collapse,
@@ -7,11 +7,11 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-} from '@mui/material';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
-import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
+} from "@mui/material";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
+import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
 
 function flattenNodeIds(nodes, ids = []) {
   nodes.forEach((node) => {
@@ -21,20 +21,16 @@ function flattenNodeIds(nodes, ids = []) {
   return ids;
 }
 
-export function TreeView({
-  nodes = [],
-  selected,
-  defaultExpanded,
-  onSelect,
-}) {
+export function TreeView({ nodes = [], selected, defaultExpanded, onSelect }) {
   const [internalSelected, setInternalSelected] = useState(selected || null);
   const [expanded, setExpanded] = useState(defaultExpanded || []);
-
   const selectedId = selected ?? internalSelected;
   const nodeIds = useMemo(() => flattenNodeIds(nodes), [nodes]);
 
   const toggleExpand = (id) => {
-    setExpanded((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setExpanded((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
   const handleSelect = (node) => {
@@ -64,19 +60,31 @@ export function TreeView({
                     event.stopPropagation();
                     toggleExpand(node.id);
                   }}
-                  aria-label={isExpanded ? 'Collapse' : 'Expand'}
+                  aria-label={isExpanded ? "Collapse" : "Expand"}
                 >
-                  {isExpanded ? <ExpandMoreIcon fontSize="small" /> : <ChevronRightIcon fontSize="small" />}
+                  {isExpanded ? (
+                    <ExpandMoreIcon fontSize="small" />
+                  ) : (
+                    <ChevronRightIcon fontSize="small" />
+                  )}
                 </IconButton>
               ) : (
                 <Box sx={{ width: 28 }} />
               )}
               <ListItemIcon sx={{ minWidth: 28 }}>
-                {node.icon || (hasChildren ? <FolderOutlinedIcon fontSize="small" /> : <InsertDriveFileOutlinedIcon fontSize="small" />)}
+                {node.icon ||
+                  (hasChildren ? (
+                    <FolderOutlinedIcon fontSize="small" />
+                  ) : (
+                    <InsertDriveFileOutlinedIcon fontSize="small" />
+                  ))}
               </ListItemIcon>
               <ListItemText
                 primary={node.label}
-                primaryTypographyProps={{ variant: 'body2', sx: { fontWeight: isSelected ? 600 : 500 } }}
+                primaryTypographyProps={{
+                  variant: "body2",
+                  sx: { fontWeight: isSelected ? 600 : 500 },
+                }}
               />
             </ListItemButton>
 
